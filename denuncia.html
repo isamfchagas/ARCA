@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denúncia - ARCA</title>
+    <link rel="stylesheet" href="assets/css/denuncia.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="nav-wrapper">
+
+            <div class="nav-logo">
+                <img src="assets/imgs/logoarca.png" alt="Logo ARCA">
+            </div>
+
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html">Início</a></li>
+                    <li class="nav-item"><a href="adocao.html">Adoção</a></li>
+                    <li class="nav-item"><a href="castracao.html">Castração</a></li>
+                    <li class="nav-item"><a href="denuncia.html">Denúncia</a></li>
+                </ul>
+            </nav>
+
+            <a href="login-page.html" class="nav-btn">Entrar</a>
+
+        </div>
+    </header>
+
+    <section class="denuncia">
+
+        <div class="texto-denuncia">
+
+            <h1>Denunciar salva vidas.</h1>
+
+            <p>
+                Maus-tratos e abandono são crimes.
+                A denúncia ajuda a proteger animais
+                em situação de risco e contribui para
+                um ambiente mais seguro e responsável.
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>🚨 Maus-tratos</h3>
+                    <p>
+                        Violência, agressões, falta de alimentação,
+                        água ou cuidados básicos.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>🏚️ Abandono</h3>
+                    <p>
+                        Animais deixados em ruas, terrenos
+                        ou locais sem assistência.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>🐾 Resgate</h3>
+                    <p>
+                        Situações urgentes podem ser encaminhadas
+                        para apoio e proteção animal.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="tela-inicial" class="container">
+                <h2>Denunciar salva vidas.</h2>
+                <p>Maus-tratos e abandono são crimes. A denúncia ajuda a proteger animais em situação de risco.</p>
+                <button class="btn-principal" onclick="irParaFormulario()">Fazer denúncia</button>
+            </div>
+
+            <div id="tela-formulario" class="container hidden">
+                <h2>Nova Denúncia</h2>
+                <p>Por favor, preencha os dados abaixo para registrar a ocorrência.</p>
+                <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+
+                <form id="formDenuncia" onsubmit="enviarDenuncia(event)">
+
+                    <div class="form-group">
+                        <label>Tipo de Denúncia:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="anonimo" value="sim" checked
+                                    onclick="alternarAnonimato(true)">
+                                Anônima
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="anonimo" value="nao" onclick="alternarAnonimato(false)">
+                                Identificada (Seus dados protegidos)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="dados-denunciante" class="secao-identificacao hidden">
+                        <h3 style="margin-top:0; font-size: 16px; color: #4a6b82;">Seus Dados</h3>
+                        <div class="form-group">
+                            <label for="nome">Nome Completo:</label>
+                            <input type="text" id="nome" placeholder="Digite seu nome">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail para contato:</label>
+                            <input type="email" id="email" placeholder="seu-email@exemplo.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo_crime">Tipo de Ocorrência:</label>
+                        <select id="tipo_crime" required>
+                            <option value="">Selecione uma opção...</option>
+                            <option value="maus-tratos">Maus-tratos (Violência/Falta de comida)</option>
+                            <option value="abandono">Abandono</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endereco">Endereço/Local do Fato:</label>
+                        <input type="text" id="endereco" required
+                            placeholder="Rua, número, bairro, cidade ou pontos de referência">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricao">Descrição dos Fatos:</label>
+                        <textarea id="descricao" required
+                            placeholder="Descreva detalhadamente a situação do animal, características do tutor/agressor, etc."></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="button" class="btn-principal" style="background-color: #aaa;"
+                            onclick="voltarParaInicio()">Cancelar</button>
+                        <button type="submit" class="btn-principal">Enviar Denúncia</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <script>
+               
+                function irParaFormulario() {
+                    document.getElementById('tela-inicial').classList.add('hidden');
+                    document.getElementById('tela-formulario').classList.remove('hidden');
+                }
+
+                
+                function voltarParaInicio() {
+                    document.getElementById('tela-formulario').classList.add('hidden');
+                    document.getElementById('tela-inicial').classList.remove('hidden');
+                    document.getElementById('formDenuncia').reset(); 
+                    alternarAnonimato(true); 
+                }
+
+                
+                function alternarAnonimato(isAnonimo) {
+                    const secaoDados = document.getElementById('dados-denunciante');
+                    const campoNome = document.getElementById('nome');
+                    const campoEmail = document.getElementById('email');
+
+                    if (isAnonimo) {
+                        secaoDados.classList.add('hidden');
+                        campoNome.removeAttribute('required');
+                        campoEmail.removeAttribute('required');
+                    } else {
+                        secaoDados.classList.remove('hidden');
+                        campoNome.setAttribute('required', 'required');
+                        campoEmail.setAttribute('required', 'required');
+                    }
+                }
+
+                
+                function enviarDenuncia(event) {
+                    event.preventDefault(); 
+
+                    
+                    alert("Denúncia enviada com sucesso! Obrigado por ajudar.");
+                    voltarParaInicio();
+                }
+            </script>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
